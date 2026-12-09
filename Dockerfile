@@ -22,7 +22,7 @@ COPY Sources ./Sources
 RUN swift build -c release --product HelloServer --static-swift-stdlib -Xlinker -ljemalloc
 
 WORKDIR /staging
-RUN cp "$(swift build -c release --show-bin-path)/HelloServer" ./
+RUN cp "$(swift build --package-path /build -c release --show-bin-path)/HelloServer" ./
 
 FROM ubuntu:noble
 
